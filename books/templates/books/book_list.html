@@ -1,0 +1,32 @@
+_{% extends "books/base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<h1>Books</h1>
+{% if books %}
+  <table>
+    <thead><tr><th>Title</th><th>Author</th><th>Published</th><th></th></tr></thead>
+    <tbody>
+      {% for book in books %}
+      <tr>
+        <td><a href="{{ book.get_absolute_url }}">{{ book.title }}</a></td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.published_date }}</td>
+        <td>
+          <a href="{% url 'books:book_update' book.pk %}">Edit</a> |
+          <a href="{% url 'books:book_delete' book.pk %}">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if is_paginated %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Prev</a>{% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+    </div>
+  {% endif %}
+{% else %}
+  <p>No books yet. <a href="{% url 'books:book_create' %}">Add one</a>.</p>
+{% endif %}
+{% endblock %}
